@@ -1473,15 +1473,13 @@
         (evil-exit-visual-state))
     (emamux:send-region (line-beginning-position) (line-end-position))))
 
-(use-package emamux
-  :demand t
-  :config
-  ;; Global binding for normal/insert modes
-  (global-set-key (kbd "C-`") 'my/emamux-smart-send)
+(use-package emamux)
 
-  ;; Explicitly bind in Evil visual state so visual selections work
-  (with-eval-after-load 'evil
-    (define-key evil-visual-state-map (kbd "C-`") 'my/emamux-smart-send)))
+;; override evil control z to use my/emamux-smart-send
+(with-eval-after-load 'evil
+  (dolist (map (list evil-normal-state-map evil-insert-state-map
+                     evil-visual-state-map evil-motion-state-map))
+    (define-key map (kbd "C-z") #'my/emamux-smart-send)))
 
 ;; ----------------------------------------------------------------------------------
 ;; garbage collection
