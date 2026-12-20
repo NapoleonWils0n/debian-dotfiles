@@ -2246,7 +2246,13 @@ Adds syntax highlighting as well as the ability to build the image directly usin
 ;;; This format is meant to be slightly human-readable;
 ;;; nevertheless, you probably don't want to edit it.
 ;;; -*- End Of Bookmark File Format Version Stamp -*-
-(("dotfiles"
+(("tasks"
+ (filename . "~/git/personal/org/tasks.org")
+ (front-context-string)
+ (rear-context-string . "TARTUP: content\n")
+ (position . 20)
+ (last-modified 27432 10237 297473 460000))
+("dotfiles"
  (filename . "~/git/debian/debian-dotfiles/debian-dotfiles.org")
  (front-context-string . "#+TITLE: debian ")
  (rear-context-string)
