@@ -468,6 +468,22 @@
     "h" 'dired-up-directory
     "l" 'dired-find-file-mpv))
 
+
+;; ----------------------------------------------------------------------------------
+;; override evil control z to call execute-extended-command M-x
+;; ----------------------------------------------------------------------------------
+
+;; Open M-x with C-z in Evil normal, insert, visual, and motion states
+(with-eval-after-load 'evil
+  (dolist (map (list evil-normal-state-map evil-insert-state-map
+                     evil-visual-state-map evil-motion-state-map))
+    (define-key map (kbd "C-z") #'execute-extended-command)))
+
+;; Dismiss the minibuffer with C-z (acts like Escape / C-g) in standard and Vertico prompts
+(define-key minibuffer-local-map (kbd "C-z") #'abort-recursive-edit)
+(with-eval-after-load 'vertico
+  (define-key vertico-map (kbd "C-z") #'abort-recursive-edit))
+
 ;; ----------------------------------------------------------------------------------
 ;; general packages : use-package
 ;; ----------------------------------------------------------------------------------
@@ -1568,12 +1584,6 @@
     (emamux:send-region (line-beginning-position) (line-end-position))))
 
 (use-package emamux)
-
-;; override evil control z to use my/emamux-smart-send
-(with-eval-after-load 'evil
-  (dolist (map (list evil-normal-state-map evil-insert-state-map
-                     evil-visual-state-map evil-motion-state-map))
-    (define-key map (kbd "C-z") #'my/emamux-smart-send)))
 
 ;; ----------------------------------------------------------------------------------
 ;; taskspooler
