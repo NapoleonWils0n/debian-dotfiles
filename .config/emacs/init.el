@@ -1003,6 +1003,33 @@
       (with-temp-buffer (set-buffer-multibyte nil) (insert image) (write-region (point-min) (point-max) file))
       (insert (format "[[file:%s]]\n" (file-relative-name file))))))
 
+
+;; ----------------------------------------------------------------------------------
+;; my/org-run-src-and-wait
+;; ----------------------------------------------------------------------------------
+
+(defun my/org-run-src-and-wait ()
+  "When in `org-mode' on a heading, run its src block and wait for `ts -p`.
+If there is no src block under the heading, call `my/org-wait-for-last-taskspooler'."
+  (interactive)
+  (unless (derived-mode-p 'org-mode)
+    (user-error "Not in org-mode"))
+  (unless (org-at-heading-p)
+    (user-error "Not on an Org heading"))
+  (let* ((heading-marker (point-marker))
+         (end (save-excursion (org-end-of-subtree t) (point)))
+         (src-pos (save-excursion
+                    (when (org-babel-next-src-block)
+                      (let ((p (point)))
+                        (when (< p end) p))))))
+    (if src-pos
+        (progn
+          (goto-char src-pos)
+          (org-babel-execute-src-block)
+          (goto-char heading-marker))
+      (goto-char heading-marker))
+    (my/org-wait-for-last-taskspooler)))
+
 ;; ----------------------------------------------------------------------------------
 ;; org tree slide
 ;; ----------------------------------------------------------------------------------
