@@ -1280,6 +1280,22 @@ TRAMP stands for “Transparent Remote (file) Access, Multiple Protocol”. This
                                 :title (format "Ready: %s" task-title)
                                 :body (format "Process finished: %s (%d)" task-label task-pid))))))))))
 
+   ;;;###autoload
+   (defun my/org-wait-for-last-async ()
+     "Wait for last async process."
+     (interactive)
+     (my/org-wait-for-pid (process-id async--procvar)))
+
+    ;;;###autoload
+    (defun my/org-wait-for-last-taskspooler ()
+      "Wait for the PID of the last Task Spooler (`ts -p`) job on the current Org task."
+      (interactive)
+      (let* ((output (string-trim (shell-command-to-string "ts -p")))
+             (pid (string-to-number output)))
+        (unless (and (string-match-p "\\`[0-9]+\\'" output)
+                     (> pid 0))
+          (user-error "Could not get valid PID from `ts -p` (got: %S)" output))
+        (my/org-wait-for-pid pid)))
 
   ;; org-timer covert seconds and milliseconds to hours, minutes, seconds, milliseconds
   (defun my/org-timer-secs-to-hms (s)
